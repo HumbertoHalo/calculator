@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Humberto's Programs</title>
+</head>
+<body>
+
+<h1>This is my Simple Calculator</h1>
+<p>This is my programs that I have done in my programming class.</p>
+
+<hr>
+
+<h2>Addition</h2>
+<input type="number" id="addNum1" placeholder="Number 1">
+<input type="number" id="addNum2" placeholder="Number 2">
+<button onclick="addNumbers()">Add (+)</button>
+<p>Result: <span id="addResult"></span></p>
+
+<hr>
+
+<h2>Subtraction</h2>
+<input type="number" id="subNum1" placeholder="Number 1">
+<input type="number" id="subNum2" placeholder="Number 2">
+<button onclick="subtractNumbers()">Subtract (-)</button>
+<p>Result: <span id="subResult"></span></p>
+
+<hr>
+
+<h2>Multiplication</h2>
+<input type="number" id="multNum1" placeholder="Number 1">
+<input type="number" id="multNum2" placeholder="Number 2">
+<button onclick="multiplyNumbers()">Multiply (*)</button>
+<p>Result: <span id="multResult"></span></p>
+
+<hr>
+
+<h2>Division</h2>
+<input type="number" id="divNum1" placeholder="Number 1">
+<input type="number" id="divNum2" placeholder="Number 2">
+<button onclick="divideNumbers()">Divide (/)</button>
+<p>Result: <span id="divResult"></span></p>
+
+<script>
+    // Helper function to safely get numeric input and validate
+    function getNumericInput(id1, id2, resultSpanId) {
+        let num1 = parseFloat(document.getElementById(id1).value);
+        let num2 = parseFloat(document.getElementById(id2).value);
+        let resultSpan = document.getElementById(resultSpanId);
+
+        if (isNaN(num1) || isNaN(num2)) {
+            resultSpan.textContent = "Please enter valid numbers.";
+            return null; // Return null to indicate failure
+        }
+        return { num1, num2, resultSpan };
+    }
+
+    function addNumbers() {
+        const inputs = getNumericInput('addNum1', 'addNum2', 'addResult');
+        if (inputs) {
+            let result = inputs.num1 + inputs.num2;
+            inputs.resultSpan.textContent = result;
+        }
+    }
+
+    function subtractNumbers() {
+        const inputs = getNumericInput('subNum1', 'subNum2', 'subResult');
+        if (inputs) {
+            let result = inputs.num1 - inputs.num2;
+            inputs.resultSpan.textContent = result;
+        }
+    }
+
+    function multiplyNumbers() {
+        const inputs = getNumericInput('multNum1', 'multNum2', 'multResult');
+        if (inputs) {
+            let result = inputs.num1 * inputs.num2;
+            inputs.resultSpan.textContent = result;
+        }
+    }
+
+    function divideNumbers() {
+        const inputs = getNumericInput('divNum1', 'divNum2', 'divResult');
+        if (inputs) {
+            if (inputs.num2 === 0) {
+                inputs.resultSpan.textContent = "Error: Cannot divide by zero.";
+                return;
+            }
+            let result = inputs.num1 / inputs.num2;
+            inputs.resultSpan.textContent = result;
+        }
+    }
+</script>
+
+</body>
+</html>
